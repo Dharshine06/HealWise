@@ -1,0 +1,18 @@
+from fastapi import FastAPI
+import random
+
+app = FastAPI()
+
+@app.get("/")
+def home():
+    return {"message": "HealWise API Running"}
+
+@app.post("/predict")
+def predict(data: dict):
+    symptoms = data.get("symptoms", "")
+
+    return {
+        "disease": "Fever",
+        "confidence": 85,
+        "recommendations": "Take rest, drink fluids, consult doctor if needed"
+    }

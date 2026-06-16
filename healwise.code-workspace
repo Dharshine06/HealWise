@@ -1,0 +1,24 @@
+{
+  "folders": [
+    { "name": "HealWise", "path": "." },
+    { "name": "Frontend", "path": "./frontend" },
+    { "name": "Backend", "path": "./backend" }
+  ],
+  "settings": {
+    "python.defaultInterpreterPath": "./backend/venv/bin/python",
+    "editor.formatOnSave": true
+  },
+  "launch": {
+    "configurations": [
+      {
+        "name": "FastAPI Backend",
+        "type": "python",
+        "request": "launch",
+        "module": "uvicorn",
+        "args": ["main:app", "--reload", "--port", "8000"],
+        "cwd": "${workspaceFolder}/backend",
+        "justMyCode": true
+      }
+    ]
+  }
+}
